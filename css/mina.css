@@ -1,0 +1,38 @@
+/* MINA assistant */
+.mina-fab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:900;width:84px;height:100px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 12px 22px rgba(0,0,0,.45));transition:transform .5s cubic-bezier(.3,1.4,.4,1);animation:mFloat 4.2s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.mina-fab svg{width:100%;height:100%;overflow:visible}
+.mina-fab:focus-visible{outline:3px solid #d6f36b;outline-offset:4px;border-radius:24px}
+.mina-fab.peek{transform:translate(-8px,-14px) scale(1.18) rotate(-4deg)}
+.mina-fab.peek .m-arm{animation:mWave .55s ease-in-out 3}
+.mina-fab.open{animation:none;transform:scale(.9)}
+@keyframes mFloat{0%,100%{margin-bottom:0}50%{margin-bottom:6px}}
+@keyframes mWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-38deg)}}
+.m-arm{transform-origin:72px 76px}
+.m-eyes{transform-origin:50px 50px;animation:mBlink 4.6s infinite}
+@keyframes mBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.m-glow{animation:mGlow 2s ease-in-out infinite}@keyframes mGlow{50%{opacity:.35}}
+.m-mouth{transform-origin:50px 62px}
+.mina-fab.talk .m-mouth,.mina-panel.talk .m-mouth{animation:mTalk .28s ease-in-out infinite}@keyframes mTalk{50%{transform:scaleY(1.9)}}
+.mina-tip{position:absolute;right:76px;top:14px;white-space:nowrap;padding:8px 14px;border-radius:12px;background:#0f3d2e;color:#fff;border:1px solid rgba(214,243,107,.5);font:600 13px/1 var(--font-body,system-ui);opacity:0;transform:translateX(8px);pointer-events:none;transition:.25s}
+.mina-fab:hover .mina-tip,.mina-fab:focus-visible .mina-tip{opacity:1;transform:none}
+.mina-panel{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:1100;width:min(390px,calc(100vw - 24px));height:min(600px,calc(100vh - 28px));display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#071f17;color:#e9f3ee;border:1px solid rgba(214,243,107,.35);box-shadow:0 30px 90px rgba(0,0,0,.6);font-family:var(--font-body,system-ui);font-size:15px;opacity:0;transform:translateY(24px) scale(.96);pointer-events:none;visibility:hidden;transition:opacity .3s,transform .3s,visibility .3s}
+.mina-panel.show{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.mina-panel.min{height:auto}.mina-panel.min .m-body,.mina-panel.min .m-chips,.mina-panel.min .m-form{display:none}
+.m-head{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;background:linear-gradient(120deg,#165a43,#0f3d2e);border-bottom:1px solid rgba(255,255,255,.1)}
+.m-av{width:42px;height:42px;border-radius:50%;background:#d6f36b;overflow:hidden;flex:none;position:relative}.m-av svg{width:130%;height:130%;margin:-2px 0 0 -15%}
+.m-title{flex:1;min-width:0}.m-title b{display:block;font:700 16px var(--font-display,system-ui);color:#fff}.m-title small{display:flex;align-items:center;gap:6px;color:#b7d9c6;font-size:12px}
+.m-bars{display:none;gap:2px;align-items:flex-end;height:12px}.mina-panel.talk .m-bars{display:inline-flex}.m-bars i{width:3px;background:#d6f36b;border-radius:2px;animation:mBar .6s ease-in-out infinite}.m-bars i:nth-child(2){animation-delay:.15s}.m-bars i:nth-child(3){animation-delay:.3s}@keyframes mBar{0%,100%{height:3px}50%{height:12px}}
+.m-ic{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;display:grid;place-items:center;font-size:15px;transition:background .2s}.m-ic:hover,.m-ic:focus-visible{background:#d6f36b;color:#0f3d2e;outline:none}.m-ic[hidden]{display:none}.m-ic[aria-pressed=true]{background:#d6f36b;color:#0f3d2e}
+.m-body{flex:1;overflow-y:auto;padding:16px 14px 6px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.m-msg{max-width:86%;padding:10px 14px;border-radius:18px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word;animation:mIn .35s cubic-bezier(.2,.8,.2,1)}@keyframes mIn{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.m-msg.bot{align-self:flex-start;background:#0f3d2e;border:1px solid rgba(255,255,255,.1);border-bottom-left-radius:6px}
+.m-msg.me{align-self:flex-end;background:#d6f36b;color:#0f3d2e;font-weight:500;border-bottom-right-radius:6px}
+.m-msg.err{background:#3a1b19;border-color:#e5736b}.m-note{display:block;margin-top:6px;font-size:11.5px;color:#9db8aa}
+.m-typing{display:flex;gap:5px;padding:14px 16px}.m-typing i{width:7px;height:7px;border-radius:50%;background:#d6f36b;animation:mDot 1s infinite}.m-typing i:nth-child(2){animation-delay:.18s}.m-typing i:nth-child(3){animation-delay:.36s}@keyframes mDot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-5px)}}
+.m-chips{display:flex;gap:8px;overflow-x:auto;padding:8px 14px 10px;scrollbar-width:none}.m-chips::-webkit-scrollbar{display:none}
+.m-chips button{flex:none;padding:8px 14px;border-radius:99px;border:1px solid rgba(214,243,107,.45);background:rgba(214,243,107,.08);color:#dff59a;font:600 13px var(--font-body,system-ui);cursor:pointer;white-space:nowrap;transition:background .2s}.m-chips button:hover,.m-chips button:focus-visible{background:#d6f36b;color:#0f3d2e;outline:none}
+.m-form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid rgba(255,255,255,.1);background:#06180f}
+.m-form input{flex:1;min-width:0;padding:12px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:#0b2a20;color:#fff;font:inherit}.m-form input:focus{outline:2px solid #d6f36b;border-color:transparent}
+.m-send{background:#d6f36b!important;color:#0f3d2e!important;border-color:#d6f36b!important;font-weight:800}.m-mic.rec{background:#e5736b;border-color:#e5736b;animation:mGlow 1s infinite}
+@media(max-width:640px){.mina-fab{width:66px;height:80px;bottom:max(12px,env(safe-area-inset-bottom))}.mina-tip{display:none}.mina-panel{right:0;left:0;bottom:0;width:100%;height:min(82vh,640px);border-radius:24px 24px 0 0}}
+@media(prefers-reduced-motion:reduce){.mina-fab,.m-eyes,.m-glow,.m-msg,.m-typing i,.m-bars i{animation:none!important}.mina-fab{transition:none}.mina-panel{transition:none}}
